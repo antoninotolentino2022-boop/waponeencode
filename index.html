@@ -67,7 +67,7 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(-
   <div class="grid"><label class="f">Region<input data-k="you.region" list="regL"></label><label class="f">Schools Division Office<input data-k="you.division" placeholder="Schools Division of …"></label></div>
   <label class="f">School address<small>For the cover page. Optional.</small><input data-k="you.addr"></label>
   <div class="grid"><label class="f">Your NASH result<select data-k="you.cat"><option value="PDI">With Developmental Areas (PDI)</option><option value="TDP">Meeting PPSSH Standards in 3 Domains (TDP)</option></select></label><label class="f">NASH batch<select data-k="you.batch"><option value="2">Batch 2</option><option value="1">Batch 1</option></select></label><label class="f">Phase 1 completion date<small>From your Phase 1 certificate</small><input type="date" data-k="you.p1"></label></div>
-  <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;padding:0">Domains to develop, from your NASH result</legend><div id="domC"></div></fieldset>
+  <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;padding:0">Domains to develop, from your NASH result</legend><p class="small" style="margin:4px 0 0">Tick all that apply. One WAP can cover all of them.</p><div id="domC"></div></fieldset>
  </div></details>
  <details class="part" name="part" id="p-ppl"><summary><h2>People who will sign</h2><em></em></summary><div class="in">
   <p class="small">Type names as they should appear, with titles. Example: JUAN S. DELA CRUZ, EdD, CESO VI.</p>
@@ -80,6 +80,7 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(-
  <details class="part" name="part" id="p-prj"><summary><h2>Your project</h2><em></em></summary><div class="in">
   <div class="f">Which domain will your project develop?<div class="seg" id="domB"></div></div>
   <div class="pick" id="prjB"></div>
+  <div class="box cov" hidden></div>
   <div id="prjF" style="display:grid;gap:18px" hidden>
    <div id="ownF" style="display:grid;gap:14px" hidden></div>
    <label class="f">Project title<small>You can shorten it or add your own project name.</small><textarea data-k="prj.title" style="min-height:60px"></textarea></label>
@@ -119,6 +120,7 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(-
  <div class="box" id="impB" hidden></div>
  <div class="box" id="missB"></div>
  <div class="box dW" data-p="wap" role="status" hidden></div>
+ <div class="box cov" data-c="1" hidden></div>
  <div id="edF" style="display:grid;gap:10px"></div>
  <p class="row"><button id="pvW">See the whole document</button><button class="main" data-go="download">Go to Download</button></p>
  <div class="scroll" id="pvWo" hidden tabindex="0"></div>
@@ -168,9 +170,10 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(-
 <section id="s-help" class="plain" hidden><h2>How to use the app</h2>
  <div style="display:grid;gap:16px">
  <div><h3>Now, for Phase 2</h3><ol><li>Open the link in Chrome or Safari, not inside Messenger.</li><li>In Encode, fill in the six parts. The project part has 15 ready projects, three for each PPSSH domain, or you can write your own.</li><li>In Check, read the writing and change what you want.</li><li>In Download, get the WAP and the coach contract forms in Word. Save the draft file.</li><li>If your SDO asks for more Phase 2 outputs, make them under “Phase 2 plans”. The blank coach forms and MOV forms are there too.</li><li>Print, then sign with your coach, the ASDS and the SDS.</li></ol></div>
+ <div><h3>If your NASH result shows several domains</h3><ol><li>In “About you and your school”, tick all the domains in your result.</li><li>In “Your project”, choose the one project that you can really do in your school.</li><li>Choose “All” so that the WAP covers every domain you ticked. The app adds one skill, one objective and one activity for each of the other domains. You can also keep the WAP to one domain.</li></ol></div>
  <div><h3>If you already have a WAP</h3><ol><li>In Encode, tap “Check or modify my WAP” and choose your Word or PDF file.</li><li>Tap “Check my WAP” to see what is missing or does not match. You can download the checklist.</li><li>Or tap “Modify my WAP” to move the text into the app, edit it, and download a clean copy.</li></ol></div>
  <div><h3>Later, after Phase 3</h3><ol><li>Open the app and your draft file.</li><li>In Report, enter the actual dates, results, challenges and reflections. Add photos if you have them.</li><li>Download the WAAR, print it, and ask your coach to write comments and sign.</li></ol></div>
- <div><h3>What the app does</h3><ul><li>Writes the rationale, description, objectives, action plan, risks and monitoring plan from your choices and numbers.</li><li>Makes bar graphs in the report that compare before, target and actual, and accepts up to 12 photos.</li><li>Makes an optional plan for each PPSSH domain. Each plan follows the topic, numbers, people and dates of your WAP.</li><li>Makes an Excel tracker for the budget, MOOE and inventory, and blank forms for coaching and MOVs.</li><li>Warns you when dates in the WAP or the report do not match.</li><li>Follows the sections and tables of Enclosures 8 and 9 of DM-OULS-2026-397.</li><li>Works on phone and laptop, for any region and division. The region, division, SDS and ASDS come pre-filled for Aklan, so change them if you are from another division.</li></ul></div>
+ <div><h3>What the app does</h3><ul><li>Writes the rationale, description, objectives, action plan, risks and monitoring plan from your choices and numbers.</li><li>Can cover all the domains in your NASH result with one project.</li><li>Makes bar graphs in the report that compare before, target and actual, and accepts up to 12 photos.</li><li>Makes an optional plan for each PPSSH domain. Each plan follows the topic, numbers, people and dates of your WAP.</li><li>Makes an Excel tracker for the budget, MOOE and inventory, and blank forms for coaching and MOVs.</li><li>Warns you when dates in the WAP or the report do not match.</li><li>Follows the sections and tables of Enclosures 8 and 9 of DM-OULS-2026-397.</li><li>Works on phone and laptop, for any region and division. The region, division, SDS and ASDS come pre-filled for Aklan, so change them if you are from another division.</li></ul></div>
  <div><h3>Where your data are kept</h3><ul><li>Only in your own browser. The app has no account, no database and no online storage.</li><li>The developer cannot see your data and cannot recover them.</li><li>To continue on another device, tap “Save draft file” and open that file there. Keep it private.</li><li>On a shared computer, save your draft file, then tap “Start over” to erase your data from that browser.</li></ul></div>
  <div><h3>What the app does not do</h3><ul><li>It does not invent data. Anything you skip appears as a yellow blank.</li><li>It does not write the coach’s comments or give you a rating.</li><li>It does not replace the review of your coach, SDO or NEAP.</li></ul></div></div></section>
 
@@ -667,6 +670,106 @@ f:['Complete the activities that need follow-up','Support participants who need 
 u:['Include the project in the AIP and school calendar','Turn over the tools to a trained team','Report results to stakeholders every year']}
 ];
 
+// One WAP for all the domains in the NASH result.
+// For each project and each OTHER domain: [strand, skill to strengthen, specific objective, milestone 0-3, activity, MOV].
+// ^verb marks a verb that turns to past tense in the report. One activity per milestone at most, so the project stays doable.
+Object.assign(PAST,{ask:'asked',help:'helped',involve:'involved'});
+const COVER={
+'1a':{2:['2.1','keeping school data complete, organized and secure','keep the school data used in the reviews complete, filed and protected',0,'^Check if the school data are complete and ^file them in a secure folder','Data checklist and folder list'],
+3:['3.4','guiding teachers in using learner results to improve lessons','agree with teachers on at least one lesson adjustment after every data review',2,'^Discuss one lesson adjustment with teachers after every data review','Lesson adjustment notes'],
+4:['4.6','developing teachers who can lead data discussions','prepare teachers who can lead a data review on their own',1,'^Select and ^mentor teachers who will help lead the data reviews','List of teachers and mentoring notes'],
+5:['5.4','explaining school results clearly to parents and other stakeholders','inform parents and the School Governance Council of the actions taken from the data reviews',3,'^Share the actions taken with parents and the School Governance Council','Attendance and presentation']},
+'1b':{2:['2.1','keeping records complete, confidential and easy to find','keep learner feedback in an organized and confidential file',1,'^Set up a confidential file for learner feedback','File list and access record'],
+3:['3.6','building a learning environment where learners feel safe and take part','use learner feedback to improve at least one classroom practice',2,'^Discuss learner feedback with advisers and ^agree on one classroom practice to improve','Minutes and list of agreed changes'],
+4:['4.2','reflecting on feedback and improving own leadership practice','use learner feedback to reflect on and improve own leadership practice',3,'^Write a reflection on the feedback of learners and ^discuss it with the coach','Reflection paper with coach\u2019s notes'],
+5:['5.2','working with the learner government, PTA and other school organizations','involve the learner government and the PTA in acting on the suggestions of learners',0,'^Meet with the learner government and PTA officers to agree on their role','Minutes and attendance']},
+'1c':{2:['2.2','managing funds so that planned activities have what they need','match the budget and materials with the schedule of each AIP activity',1,'^Match the budget and materials with the schedule of each activity','Budget and materials matrix'],
+3:['3.4','giving priority to programs that improve learner results','identify and closely track the AIP activities that directly support learning',0,'^Identify the AIP activities that directly support learning','List of priority learning activities'],
+4:['4.6','developing project leaders through delegation and mentoring','mentor project leaders in planning and reporting their own activities',2,'^Mentor project leaders who need help in planning and reporting','Mentoring notes'],
+5:['5.5','keeping parents and partners involved in school projects','report the progress of the AIP to parents and partners and gather their suggestions',3,'^Present the completed projects to parents and partners and ^gather their suggestions','Presentation and feedback forms']},
+'2a':{1:['1.2','planning with a team and making new practices part of the school plan','include records management in the school plan with clear targets and persons in charge',3,'^Propose the inclusion of records management in the AIP','AIP entry or proposal'],
+3:['3.4','using learner records to guide teaching','help teachers use the organized learner records in planning interventions',2,'^Guide teachers in using the organized learner records to plan interventions','Sample intervention plans'],
+4:['4.5','building the skills of personnel through coaching','coach record custodians until they can manage their files on their own',1,'^Coach record custodians on the new filing guide','Coaching notes'],
+5:['5.4','communicating clearly with parents and other clients','inform parents and other clients how to request school records',0,'^Ask parents and other clients about their experience in requesting records','Survey or interview notes']},
+'2b':{1:['1.2','linking the budget with the goals of the school','link school spending with the priorities in the SIP and AIP',0,'^Compare past spending with the priorities in the SIP and AIP','Comparison table'],
+3:['3.6','giving priority to needs that support teaching and learning','give priority to allowable expenses that directly support teaching and learning',1,'^Ask teachers for the learning materials they need most and ^list them by priority','Priority list of learning materials'],
+4:['4.5','coaching personnel on rules and procedures','coach personnel in preparing complete documents',2,'^Coach personnel who often submit incomplete documents','Coaching notes'],
+5:['5.4','building trust with stakeholders through open communication','explain the use of funds to parents and stakeholders and answer their questions',3,'^Gather the questions of parents on fund use and ^share the answers','Question and answer log']},
+'2c':{1:['1.3','putting national policies into practice in the school','align the school contingency plan with DepEd and local policies',0,'^Review the DepEd and local policies on disaster preparedness','Policy review notes'],
+3:['3.6','keeping learning safe and continuous during emergencies','prepare a simple learning continuity plan for days when classes are disrupted',1,'^Prepare a learning continuity plan with teachers','Learning continuity plan'],
+4:['4.6','developing a team that can lead during emergencies','develop members of the DRRM team who can lead drills and debriefings',2,'^Mentor members of the DRRM team as they lead a drill and debriefing','Mentoring notes and drill report'],
+5:['5.5','working with the barangay, parents and other partners','strengthen coordination with the barangay, parents and response agencies',3,'^Meet with the barangay and parents to plan the next joint drill','Minutes and schedule']},
+'3a':{1:['1.2','planning school programs with clear targets and making them part of the school plan','include the reading intervention in the AIP with clear targets and persons in charge',3,'^Propose the inclusion of the reading intervention in the next AIP','AIP entry or proposal'],
+2:['2.3','managing the materials, space and records of a program','keep the reading materials, reading area and learner records organized and complete',1,'^Prepare an inventory of reading materials and a file for learner records','Inventory and record file'],
+4:['4.2','coaching others and reflecting on own leadership','coach tutors after their sessions and keep a monthly leadership reflection',2,'^Coach tutors after their sessions and ^write a short reflection every month','Coaching log and reflection journal'],
+5:['5.5','engaging families and the community in learning','invite community volunteers and partners to support the reading sessions',0,'^Identify community members who can help as reading volunteers','List of possible volunteers']},
+'3b':{1:['1.7','using monitoring results in school planning','use the common observation results in planning the training and supervision of the school',3,'^Share the common observation results with the school planning team','Summary of results and minutes'],
+2:['2.4','managing staff time and schedules fairly','set a fair observation and coaching schedule that does not disrupt classes',1,'^Check the teaching loads and schedules of teachers before the observations','Teaching load and schedule matrix'],
+4:['4.4','linking coaching with the performance and growth of teachers','help observed teachers update their development plans based on the feedback',2,'^Help teachers update their development plans based on the feedback','Updated development plans'],
+5:['5.1','building respectful relationships with learners and parents','gather the views of learners and parents on how classes can improve',0,'^Ask learners and parents about what helps learners learn best','Survey or interview notes']},
+'3c':{1:['1.7','monitoring results and using them in school plans','include formative assessment in the monitoring plan of the school',3,'^Propose the inclusion of formative assessment in the school monitoring plan','Monitoring plan or proposal'],
+2:['2.1','managing school materials and records','keep the toolkit and assessment records organized and easy to use',1,'^Set up a shared file for the toolkit and assessment records','File list'],
+4:['4.5','helping teachers grow through mentoring and collaboration','develop teachers who can train others in using quick checks',2,'^Mentor teachers who can train others in using quick checks','Mentoring notes'],
+5:['5.4','explaining learner progress to parents','help parents understand the progress of their children and how to support them',0,'^Ask parents about what they need to know on the progress of their children','Survey or interview notes']},
+'4a':{1:['1.2','aligning staff development with the goals of the school','align the LAC plan with the priority improvement areas in the SIP and AIP',0,'^Compare the learning needs of teachers with the priorities in the SIP and AIP','Comparison table'],
+2:['2.2','managing the funds and materials of a program','manage the materials and budget of the LAC sessions with complete records',1,'^Prepare the list of materials and budget for the LAC sessions','Materials list and budget'],
+3:['3.4','linking teacher learning with learner results','find out how the strategies tried in class affect the work of learners',2,'^Compare the work of learners before and after the classroom try-out','Sample learner work and notes'],
+5:['5.5','sharing effective practices beyond the school','share effective practices with nearby schools or partners',3,'^Share effective practices with nearby schools or partners','Materials shared and attendance']},
+'4b':{1:['1.3','turning national policies into school programs','base the well-being program on DepEd policies and include it in the school plan',0,'^Review the DepEd policies on teacher workload and welfare','Policy review notes'],
+2:['2.4','managing staff and workload fairly','balance the school-level tasks and schedules of personnel',1,'^Review and ^adjust the distribution of school-level tasks with personnel','Revised task list'],
+3:['3.6','keeping a positive environment for teaching and learning','protect teaching time from avoidable reports and interruptions',2,'^Monitor class interruptions and ^act on their causes','Interruption log and action notes'],
+5:['5.5','inviting partners to support school personnel','involve the PTA and partners in supporting well-being and recognition activities',3,'^Report the results to the PTA and partners and ^ask for their support','Minutes and letters']},
+'4c':{1:['1.5','choosing and designing projects that support school goals','choose projects for teacher-leaders from the priorities in the AIP',0,'^List the AIP projects that teacher-leaders can handle','List of projects'],
+2:['2.4','assigning tasks with clear duties, resources and reports','give each teacher-leader clear duties, resources and a simple report form',1,'^Prepare the duties, resources and report form for each small project','Task sheets and report forms'],
+3:['3.4','keeping school projects focused on learner results','make sure that each small project supports teaching or learner results',2,'^Check how each small project helps learners and ^give feedback to the teacher-leader','Feedback notes'],
+5:['5.5','working with parents and partners in school projects','give teacher-leaders experience in working with parents and partners',3,'^Invite parents and partners to the presentation of projects','Invitations and attendance']},
+'5a':{1:['1.2','making parent engagement part of the school plan','include parent engagement in the AIP with clear targets',3,'^Propose the inclusion of parent engagement in the next AIP','AIP entry or proposal'],
+2:['2.1','keeping complete and private records of contacts and agreements','keep an organized and private record of parent contacts, agreements and follow-ups',1,'^Set up a contact list and a secure file for parent agreements','Contact list and file'],
+3:['3.4','linking home support with learner performance','monitor the performance of learners whose parents were reached',2,'^Monitor the performance of learners whose parents were reached','Progress records'],
+4:['4.2','reflecting on own communication and leadership','improve own communication with parents through self-assessment and coaching',0,'^Write a self-assessment on communicating with parents and ^discuss it with the coach','Self-assessment with coach\u2019s notes']},
+'5b':{1:['1.7','monitoring and evaluating school projects','evaluate the supported projects and use the results in the school plan',3,'^Evaluate the supported projects with the school planning team','Project evaluation notes'],
+2:['2.2','receiving, recording and reporting donations properly','record every donation and contribution completely and on time',2,'^Record all donations and ^update the inventory','Donation records and inventory'],
+3:['3.6','directing resources to teaching and learning','give priority to partnerships that improve teaching and learning',0,'^Ask teachers and learners about the needs that affect learning the most','Consultation notes'],
+4:['4.6','building a team that can lead partnerships','develop a partnership team that can prepare and present proposals',1,'^Mentor the partnership team in presenting proposals','Mentoring notes']},
+'5c':{1:['1.7','using attendance data in school planning','use attendance data in setting the priorities of the school plan',0,'^Present the attendance data to the school planning team','Data summary and minutes'],
+2:['2.1','keeping learner records complete and confidential','keep the records of target learners complete, updated and confidential',1,'^Set up a confidential file for each target learner','File list and access record'],
+3:['3.4','helping learners catch up with missed lessons','provide catch-up activities to target learners who missed lessons',2,'^Guide teachers in giving catch-up activities to target learners','Catch-up materials and learner outputs'],
+4:['4.8','recognizing the good work of school personnel','recognize advisers and personnel who help learners stay in school',3,'^Recognize advisers and personnel who helped learners stay in school','Certificates and photos']},
+own:{1:['1.7','monitoring a project and using the results in school plans','use the results of the project in planning the next school activities',3,'^Propose the inclusion of the project in the next AIP','AIP entry or proposal'],
+2:['2.1','managing the records, materials and expenses of a project','keep the records, materials and expenses of the project complete and organized',1,'^Prepare a file for the records, materials and expenses of the project','Project file'],
+3:['3.4','linking school projects with teaching and learning','show how the project supports teaching and learning',0,'^Identify how the project can support teaching and learning','Discussion notes'],
+4:['4.2','coaching others and reflecting on own leadership','coach the project team and keep a monthly leadership reflection',2,'^Coach the project team and ^write a short reflection every month','Coaching log and reflection journal'],
+5:['5.4','communicating with parents and other stakeholders','inform and involve parents and other stakeholders in the project',3,'^Report the results to parents and other stakeholders','Presentation and attendance']}};
+
+const lowM=s=>/^[A-Z]{2}/.test(s)?s:low(s);
+const domOf=S=>{const p=proj(S);return!p?0:p.own?+S.prj.own.d||0:p.d};
+const otherDoms=S=>{const m=domOf(S);return(S.you.doms||[]).map(Number).filter(d=>d!==m&&DOMAINS[d]).sort()};
+// the domains that this WAP adds to the project; empty when the user keeps to one domain
+const covOf=S=>{const p=proj(S);if(!p||!S.prj.all||!domOf(S))return[];const c=COVER[p.id]||COVER.own;return otherDoms(S).filter(d=>c[d]).map(d=>{const[st,skill,obj,ms,act,mov]=c[d];return{d,st,skill,obj,ms,act,mov,n:DOMAINS[d].n,sn:DOMAINS[d].s[st]}})};
+const actsOf=(S,i)=>[...proj(S).a[i],...covOf(S).filter(c=>c.ms===i).map(c=>[c.act,c.mov])];
+const covRisk='Covering several domains may make the project too big | Keep one small task for each domain, spread the tasks across the four milestones, and share them with the team';
+const covHead=w=>`This one project ${w?'developed':'develops'} the following PPSSH domains:`;
+function covDesc(S,w){const c=covOf(S),p=proj(S),m=domOf(S);if(!c.length)return[];const g=p.own?low((S.prj.own.gap||'').trim().replace(/[.\s]+$/,''))||miss('skill to strengthen'):p.gap,ev=[...new Set(measures(S).map(q=>low(q.tool)))];
+ return[covHead(w),...[{d:m,n:DOMAINS[m].n,skill:g,mov:cap(list(ev))},...c].sort((a,b)=>a.d-b.d).map(x=>`Domain ${x.d}: ${x.n}, through ${x.skill}. Evidence: ${lowM(x.mov)}.`)]}
+const covCtx=(S,w)=>{const c=covOf(S);return c.length?`The same project also ${w?'developed':'develops'} ${list(c.map(x=>`Domain ${x.d} through Strand ${x.st} (${x.sn})`))}.`:''};
+const covGapT=(S,w)=>{const c=covOf(S);return c.length?`The other domains in the NASH result ${w?'called':'call'} for stronger skills in ${list(c.map(x=>`${x.skill} (Domain ${x.d})`))}.`:''};
+
+// Parts that the user typed or imported are never changed on their own. These two add or remove only the app's own lines.
+const COVK=[['rat','Rationale'],['desc','Description'],['obj','Specific objectives'],['act0','Milestone 1: activities'],['act1','Milestone 2: activities'],['act2','Milestone 3: activities'],['act3','Milestone 4: activities'],['risk','Risks']];
+const covLine=(k,c)=>k==='obj'?cap(c.obj)+'.':k==='act'+c.ms?plan(c.act)+'.':'';
+function covMissing(S){const c=covOf(S);if(!c.length)return[];return COVK.filter(([k])=>{const e=S.ed[k];if(e===undefined)return false;const t=nm(e);
+ if(k==='rat')return c.some(x=>!new RegExp(`\\b(domain ${x.d}|strand ${x.d} )`).test(t.replace(/^.*?identified for development/,'')));
+ if(k==='desc')return c.some(x=>!t.includes('domain '+x.d));if(k==='risk')return c.length>1&&!t.includes('covering several domains');
+ return c.some(x=>covLine(k,x)&&!t.includes(nm(covLine(k,x))))}).map(x=>x[0])}
+function covStrip(S){const all=Object.entries(COVER[S.prj.id]||COVER.own).map(([d,x])=>({d:+d,obj:x[2],ms:x[3],act:x[4]}));
+ COVK.forEach(([k])=>{const e=S.ed[k];if(e===undefined)return;const drop=new Set(all.map(x=>nm(covLine(k,x))).filter(Boolean));if(k==='risk')drop.add(nm(covRisk));
+  if(k==='rat')S.ed[k]=e.split(/\n\n+/).filter(t=>!/^Other domains: The same project also /.test(t)).join('\n\n');
+  else if(k==='desc'){const L=e.split(/\n+/),i=L.findIndex(t=>/^This one project develop(s|ed) the following PPSSH domains:/.test(t));if(i>=0){let j=i+1;while(j<L.length&&/^Domain \d[:.] /.test(L[j]))j++;L.splice(i,j-i);S.ed[k]=L.join('\n\n')}}
+  else S.ed[k]=e.split('\n').filter(t=>!drop.has(nm(t.replace(/^\s*(?:[-\u2022*]|\d+[.)])\s*/,'')))).join('\n')})}
+function covAdd(S){covStrip(S);const c=covOf(S),miss=covMissing(S);miss.forEach(k=>{const e=S.ed[k].replace(/\s+$/,'');
+ if(k==='rat')S.ed[k]=[e,`Other domains: ${covCtx(S)} ${covGapT(S)}`].filter(Boolean).join('\n\n');else if(k==='desc')S.ed[k]=[e,...covDesc(S)].filter(Boolean).join('\n\n');
+ else if(k==='risk')S.ed[k]=e+'\n'+covRisk;else S.ed[k]=[e,...c.map(x=>covLine(k,x)).filter(Boolean)].filter(Boolean).join('\n')})}
+
 </script>
 <script>
 // WAP One-Encode: turns the encoded data into the document model.
@@ -710,7 +813,7 @@ function span(a,b){const x=D(a),y=D(b);if(!x||!y)return'';const n=days(x,y);if(n
 const CAT={PDI:'With Developmental Areas',TDP:'Meeting PPSSH Standards in Three (3) Domains'};
 const BATCH={1:['Batch 1','DepEd Memorandum No. 097, s. 2025'],2:['Batch 2','DepEd Memorandum No. 044, s. 2026']};
 const PLAT={f2f:'Face-to-face. Meetings, sessions, monitoring and coaching will be held in school.',blend:'Blended. Main activities will be held face-to-face in school, while some coaching, monitoring and sharing of materials will be done online.',online:'Online. Sessions, coaching and monitoring will be held through video meetings and shared files.'};
-const LABELS=['Context','Competency gap','Present situation','Legal bases','Related literature','Goal'];
+const LABELS=['Other domains','Context','Competency gap','Present situation','Legal bases','Related literature','Goal'];
 const MD=['Study the present situation and agree on the real problem to solve.','Prepare the tools, people and schedule before the project starts.','Carry out the project in school with regular coaching and monitoring.','Measure the results against the targets and plan how to keep the project going.'];
 
 // Drafted text. Each key can be replaced by what the user typed (S.ed[key]).
@@ -726,23 +829,25 @@ function auto(key,S,rep){const p=proj(S);if(!p)return'';const y=S.you,o=S.prj.ow
   const pop=[has(S.prj.teachers)?`${+S.prj.teachers} teacher${+S.prj.teachers===1?'':'s'}`:'',has(S.prj.learners)?`${Number(S.prj.learners).toLocaleString('en-PH')} learner${+S.prj.learners===1?'':'s'}`:''].filter(Boolean);
   const law=p.law.map(k=>LAWS[k]);
   return[
-  `Context: The National Assessment for School Heads (NASH) measures the readiness of aspiring school heads against the Philippine Professional Standards for School Heads (PPSSH). In the FY 2025 NASH ${b[0]} (${b[1]}), the result of the proponent was under the category \u201c${CAT[y.cat]||CAT.PDI}\u201d, with ${doms.length?list(doms):miss('domain in your NASH result')} identified for development. This Workplace Application Plan ${w?'turned':'turns'} the learning from Phase 1 of the program into actual practice at ${v(y.school,'school')}. It ${w?'focused':'focuses'} on Domain ${dn||miss('no.')}, ${dom?dom.n:miss('domain')}${st.length?`, particularly ${list(st.map(s=>`Strand ${s} (${dom.s[s]})`))}`:''}.`,
-  `Competency gap: The proponent ${w?'needed':'needs'} to strengthen skills in ${gap}.`,
+  `Context: The National Assessment for School Heads (NASH) measures the readiness of aspiring school heads against the Philippine Professional Standards for School Heads (PPSSH). In the FY 2025 NASH ${b[0]} (${b[1]}), the result of the proponent was under the category \u201c${CAT[y.cat]||CAT.PDI}\u201d, with ${doms.length?list(doms):miss('domain in your NASH result')} identified for development. This Workplace Application Plan ${w?'turned':'turns'} the learning from Phase 1 of the program into actual practice at ${v(y.school,'school')}. It ${w?'focused':'focuses'} on Domain ${dn||miss('no.')}, ${dom?dom.n:miss('domain')}${st.length?`, particularly ${list(st.map(s=>`Strand ${s} (${dom.s[s]})`))}`:''}.${covOf(S).length?' '+covCtx(S,w):''}`,
+  `Competency gap: The proponent ${w?'needed':'needs'} to strengthen skills in ${gap}.${covOf(S).length?' '+covGapT(S,w):''}`,
   `Present situation: ${pop.length?`${v(y.school,'school')} has ${list(pop)}. `:''}${dot(S.prj.prob??(own?'':p.prob))||miss('the problem in your school')} ${now.length?`${w?'Before the project':'At present'}, ${list(now.map(s=>w?s.replace(/ is (\S+( minutes?)?)$/,' was $1'):s))}.`:`${miss('baseline data')}`}${S.prj.ctx?' '+dot(S.prj.ctx):''}`,
   `Legal bases: This plan is anchored on ${law.map(l=>`${l[0]} (${l[1]}), ${l[2]}`).reduce((s,x,i,a)=>s+(i?i===a.length-1?'; and ':'; ':'')+x,'')}.`,
   `Related literature: ${p.lit.map(k=>LIT[k][0]).join(' ')} These support a planned and well-monitored project led from the school.`,
   `Goal: Guided by these, this Workplace Application Plan ${w?'aimed':'aims'} ${low(auto('gen',S)).replace(/\.$/,'')}.`].join('\n\n')}
  if(key==='desc'){const who=own?(o.who||p.who):p.who;
-  return w?`The project was designed to ${main}.\n\nThrough it, the proponent practiced ${p.ksa}.\n\nThe project served the ${who} at ${v(y.school,'school')}. The results are reported in Section V.`
-  :`This project will ${main}.\n\nThrough it, the proponent will learn and practice ${p.ksa}.\n\n${dot(p.res)} It will directly benefit the ${who} at ${v(y.school,'school')}.`}
+  const cv=covDesc(S,w).map(t=>'\n\n'+t).join('');
+  return(w?`The project was designed to ${main}.\n\nThrough it, the proponent practiced ${p.ksa}.\n\nThe project served the ${who} at ${v(y.school,'school')}. The results are reported in Section V.`
+  :`This project will ${main}.\n\nThrough it, the proponent will learn and practice ${p.ksa}.\n\n${dot(p.res)} It will directly benefit the ${who} at ${v(y.school,'school')}.`)+cv}
  if(key==='gen')return own?(o.gen?dot(cap(/^to /i.test(o.gen)?o.gen:'To '+low(o.gen))):`To ${main}.`):dot(fill(p.g,S));
  if(key==='obj'){let a=p.o.slice();if(own){const q=m[0];a[0]=`${q.dir==='down'?'reduce':'increase'} ${q.noun} from ${num(q.b,q.unit,'baseline')} to ${num(q.t,q.unit,'target')}`}
-  return a.map(x=>cap(fill(x,S))+'.').join('\n')}
+  const c=covOf(S);if(c.length)a=a.slice(0,Math.max(3,7-c.length));
+  return[...a.map(x=>cap(fill(x,S))+'.'),...c.map(x=>cap(x.obj)+'.')].join('\n')}
  if(key==='plat')return PLAT[S.prj.plat]||PLAT.f2f;
- let z;if(z=/^act(\d)$/.exec(key))return p.a[z[1]].map(a=>plan(a[0])+'.').join('\n');
+ let z;if(z=/^act(\d)$/.exec(key))return actsOf(S,+z[1]).map(a=>plan(a[0])+'.').join('\n');
  if(z=/^res(\d)$/.exec(key))return p.r[z[1]];
- if(z=/^out(\d)$/.exec(key))return p.e[z[1]];
- if(key==='risk')return p.k.map(k=>k[0]+' | '+k[1]).join('\n');
+ if(z=/^out(\d)$/.exec(key))return[p.e[z[1]],...covOf(S).filter(c=>c.ms===+z[1]).map(c=>lowM(c.mov))].join('; ');
+ if(key==='risk')return[...p.k.map(k=>k[0]+' | '+k[1]),...(covOf(S).length>1?[covRisk]:[])].join('\n');
  if(key==='me')return p.me.map(k=>k[0]+' | '+k[1]).join('\n');
  if(z=/^md(\d)$/.exec(key))return MD[z[1]];
  if(key==='refs')return[...p.law.map(l=>`${LAWS[l][0]}. ${LAWS[l][1]}.`),...p.lit.map(l=>LIT[l][1]).sort()].join('\n');
@@ -754,14 +859,14 @@ const txt=(key,S,rep)=>{const e=S.ed[key];return e!==undefined?e:auto(key,S,rep)
 const met=(q,a)=>q.dir==='down'?+a<=+q.t:+a>=+q.t;
 // Activities with plan wording, past wording and MOV
 function acts(S,i){const p=proj(S);if(!p)return[];const e=S.ed['act'+i];
- if(e===undefined)return p.a[i].map(a=>({plan:plan(a[0]),past:past(a[0]),mov:a[1]}));
- const orig=p.a[i];return lines(e).map((l,j)=>{l=l.replace(/\.$/,'');const same=orig.find(a=>plan(a[0])===l);return same?{plan:l,past:past(same[0]),mov:same[1]}:{plan:l,past:past(l),mov:(orig[j]||[0,'Activity report'])[1]}})}
+ if(e===undefined)return actsOf(S,i).map(a=>({plan:plan(a[0]),past:past(a[0]),mov:a[1]}));
+ const orig=actsOf(S,i);return lines(e).map((l,j)=>{l=l.replace(/\.$/,'');const same=orig.find(a=>plan(a[0])===l);return same?{plan:l,past:past(same[0]),mov:same[1]}:{plan:l,past:past(l),mov:(orig[j]||[0,'Activity report'])[1]}})}
 function openActs(S){const r=[];for(let i=0;i<4;i++)acts(S,i).forEach((a,j)=>{const s=S.rep.acts[i+'-'+j];if(s==='p'||s==='n')r.push('Complete this activity: '+low(a.plan))});return r}
 
 // ---------- blocks ----------
 const para=(t,o={})=>({t,...o});
 const lab=t=>({p:[para(t,{b:1})],lab:1});
-const cellT=t=>({p:String(t).split(/\n+/).filter(x=>x.trim()).map(x=>{const m=/^([A-Z][A-Za-z ]+): /.exec(x);return m&&LABELS.includes(m[1])?para(x.slice(m[0].length),{lead:m[1]+'. '}):para(x)})});
+const cellT=t=>({p:String(t).split(/\n+/).filter(x=>x.trim()).map(x=>{const m=/^([A-Z][A-Za-z ]+|Domain \d): /.exec(x);return m&&(LABELS.includes(m[1])||/^Domain \d$/.test(m[1]))?para(x.slice(m[0].length),{lead:m[1]+'. '}):para(x)})});
 const cellL=(a,o={})=>({p:a.map(x=>para(x,{li:o.num?'n':'b'}))});
 const two=k=>lines(k).map(x=>{const[a,...b]=x.split('|');return[a.trim(),b.join('|').trim()]});
 const posOf=(n,p)=>`**${v(n,'name')}**\n${v(p,'position')}`;
@@ -1011,7 +1116,7 @@ const P2={1:['School Action Plan','Action plan and policy review'],2:['Resource 
 const focusOf=(d,S)=>{const w=proj(S);return[...(w?[w]:[]),...P.filter(p=>p.d===+d&&!p.own&&p.id!==S.prj.id)]};
 const p2id=(d,S)=>{const f=focusOf(d,S),x=(S.p2[d]||{}).pid;return f.some(p=>p.id===x)?x:f[0].id};
 // The WAP project keeps its own numbers and edits; any other focus uses the numbers typed for that plan.
-function p2S(d,S){const id=p2id(d,S);if(id===S.prj.id)return S;const o=S.p2[d]||{},p=P.find(x=>x.id===id);return{...S,ed:{},prj:{...S.prj,id,title:p.t,ctx:'',prob:o.prob?.[id]??p.prob,m:o.m?.[id]||[{},{}]}}}
+function p2S(d,S){const id=p2id(d,S);if(id===S.prj.id)return S;const o=S.p2[d]||{},p=P.find(x=>x.id===id);return{...S,ed:{},prj:{...S.prj,id,all:0,title:p.t,ctx:'',prob:o.prob?.[id]??p.prob,m:o.m?.[id]||[{},{}]}}}
 
 const RESP={ra9155:'The plan is led from the school, with clear persons responsible and regular reports.',ra10533:'Activities and materials will fit the needs and level of the learners.',do24:'The plan develops the competencies expected of a school head.',do44:'The actions will be proposed for inclusion in the AIP and linked with the SIP.',do7:'Decisions will be based on the school data shown in this plan.',do15:'Assessment results will be used to support learning, not only to give grades.',do35:'LAC sessions will be the venue for sharing and solving common problems.',do42:'Support to teachers will follow the teacher standards.',dm89:'Feedback and coaching will be given on time and recorded.',do8:'School funds will be used only for allowed items, with complete documents.',ra12028:'Learners who are behind will get free and regular help.',do18:'Learners will be grouped using assessment results, and tutors will be guided.',do29:'Progress will be checked against the baseline and targets in this plan.',ra10173:'Personal data will be collected only when needed and kept private.',ra9470:'Records will be filed, kept and disposed of by following government rules.',ra10121:'Preparedness will be part of the regular work of the school.',do37:'Actions will cover safe facilities, disaster management and learner education.',ra4670:'Extra tasks will be fair, and the rights of teachers will be respected.',ra12080:'Well-being support and proper referral will be part of the activities.',ra8525:'Support from partners will be based on the listed needs of the school.',do13:'Parents will be engaged through the PTA and class meetings.',do40:'Learners will be protected, and their privacy will be respected.',ra11650:'Activities will be open to all learners, including those with disabilities.'};
 const CLEAR=['The approved budget and AIP are available to personnel and stakeholders.','Every expense is part of the approved budget.','Receipts and supporting documents are complete before filing.','The liquidation report was submitted on or before the deadline.','Fund use is posted on the transparency board and is up to date.','The inventory matches the actual items in the school.','Different persons request, approve and receive purchases.','Fund use was reported in a meeting with teachers, parents or the School Governance Council.'];
@@ -1061,7 +1166,7 @@ function planModel(S0,d){const S=p2S(d,S0),same=S===S0,p=proj(S),y=S.you,q=S.ppl
   {k:'table',w:[4893,4893,4892],gap:1,rows:[[cellT('Date of follow-up:'),cellT('Signature of person observed:'),cellT('Signature of observer:')].map(c=>({...c,tall:1}))]})}
  if(d===4){const nt=has(S.prj.teachers)?+S.prj.teachers:0;H('TRAINING NEEDED FOR THE PROJECT');Tb([3000,2700,2900,2100,1978,2000],['Development Need','Objective','Learning Activity','Who Will Join','Timeline','Evidence'],PD.map(r=>[r[0],r[1]+'.',r[2],r[3]+(nt&&r[3]==='All teachers'?` (${nt})`:''),T(r[4]),r[5]]));
   H('COACHING AND MENTORING STEPS');Tb([2500,5378,2500,2300,2000],['Step','What Happens','Who','When','Record'],COACHM.map(r=>[{p:[para(r[0],{b:1})]},...r.slice(1)]));
-  H('MY OWN DEVELOPMENT PLAN');const ds=(y.doms||[]).length?y.doms:[p.own?+o.d||4:p.d];Tb([2700,2700,3000,2578,1700,2000],['Domain to Develop','What I Need to Strengthen','What I Will Do','Support I Need','Target Date','Evidence'],ds.map(x=>{const mine=x===(p.own?+o.d:p.d);return[`Domain ${x}: ${DOMAINS[x].n}`,mine?cap(own?low((o.gap||'').trim())||miss('skill to strengthen'):p.gap):DEV[x][0],mine?'Lead this project and practice the skill with my coach.':DEV[x][1]+'.',mine?'Regular coaching and support of the school':DEV[x][2],fd((ms[2]||{}).e),mine?'WAP, coaching record and project outputs':DEV[x][3]]}))}
+  H('MY OWN DEVELOPMENT PLAN');const ds=(y.doms||[]).length?y.doms:[p.own?+o.d||4:p.d];Tb([2700,2700,3000,2578,1700,2000],['Domain to Develop','What I Need to Strengthen','What I Will Do','Support I Need','Target Date','Evidence'],ds.map(x=>{const mine=x===(p.own?+o.d:p.d),cv=covOf(S).find(c=>c.d===x);if(cv)return[`Domain ${x}: ${DOMAINS[x].n}`,cap(cv.skill),plan(cv.act)+'.',DEV[x][2],fd((ms[cv.ms]||{}).e),cv.mov];return[`Domain ${x}: ${DOMAINS[x].n}`,mine?cap(own?low((o.gap||'').trim())||miss('skill to strengthen'):p.gap):DEV[x][0],mine?'Lead this project and practice the skill with my coach.':DEV[x][1]+'.',mine?'Regular coaching and support of the school':DEV[x][2],fd((ms[2]||{}).e),mine?'WAP, coaching record and project outputs':DEV[x][3]]}))}
  if(d===5){H('STAKEHOLDER MATRIX');Tb([2300,2700,3300,2578,1900,1900],['Stakeholder','What Matters to Them','How They Can Help This Project','How We Will Reach Them','When','Person Responsible'],STAKE.map((r,i)=>[{p:[para(r[0],{b:1})]},r[1],Y.stk[i],r[2],T(r[4]),r[3]]));
   H('COMMUNICATION PLAN');Tb([4000,3000,3178,2500,2000],['Message','Audience','Channel','Schedule','Person Responsible'],[[`Why we are doing \u201c${txt('title',S)}\u201d and how each one can help`,'All stakeholders','Meeting and one-page letter',T(1),'Proponent'],['Invitation and reminders','Parents and partners','Letter, text or group chat','One week and one day before each activity','Class advisers'],['Progress updates','Parents, partners and personnel','Bulletin board or official school page','Every month','Proponent'],['Results and thanks','All stakeholders','Meeting, report and certificates',T(3),'School head and proponent']]);
   H('ADVOCACY CAMPAIGN');B.push({k:'table',w:[3000,11678],rows:[[lab('Campaign title'),{p:[para(Y.camp[0]||miss('campaign title'),{b:1})]}],[lab('Key message'),cellT(Y.camp[1])],[lab('Activities'),cellL(['Post the message on the bulletin board and official school page.','Share it during meetings, card giving and the flag ceremony.','Ask parents, learners or partners to tell their own stories, with their permission.'])],[lab('How we will know it worked'),cellT('More people attend, respond or help. The numbers in the next section will show this.')]]})}
@@ -1164,7 +1269,7 @@ const isGuide=t=>{const x=nm(t);return x.length>0&&GUIDE.some(g=>x.startsWith(g)
 const COL={mil:/^(key )?milestones?/,act:/^(key |specific |main )?(activit(y|ies)|tasks?)/,coa:/^coaching|^dates? of coaching/,tim:/^timeline|^time ?frame|^(target |inclusive )?dates?$|^schedule|^duration/,res:/^resources?|^materials/,out:/^expected|^outputs?|^outcomes?/,risk:/^(identified |potential |possible )?risks?/,mit:/mitigat/,tool:/^monitoring|^tools?|^methods?|^means of verification|^movs?$/,per:/^responsible|^persons?|^in charge/};
 const strip=t=>t.replace(/^\s*(?:[-\u2022\u25cf\u25aa\u25e6\uf0b7\u2610\u2713*o]\s+|\(?\d{1,2}[.)]\s*|[a-z][.)]\s+)/,'').trim();
 const BLK=/^[\s_.\-\u2013\u2014:;,/]*$/,EMPT=/^(n ?a|tba|tbd|to be (added|filled|determined|announced)|none yet)$/;
-const LEADS=/^(Context|Competency gap|Present situation|Legal bases|Related literature|Goal)\. /;
+const LEADS=/^(Domain \d|Other domains|Context|Competency gap|Present situation|Legal bases|Related literature|Goal)\. /;
 function parseWap(doc){const F={},W={F,ap:[],risk:[],me:[],sign:{},decl:false,refs:[],left:[],guide:new Set(),sect:new Set(),doc};let cur=null,sg=null,seen=false,lastM=-1,lastE=-1;
  const clean=(a,k)=>a.filter(t=>{if(isGuide(t)){if(k)W.guide.add(k);return false}return!BLK.test(t)});
  const add=(k,a)=>{a=clean(a,k);if(!a.length){F[k]=F[k]||[];return}(F[k]=F[k]||[]).push(...a)};
@@ -1204,7 +1309,7 @@ function parseWap(doc){const F={},W={F,ap:[],risk:[],me:[],sign:{},decl:false,re
  // objectives: split into general and specific
  const o=[...(F.obj||[]),...((F.gen||[]).length?['General objective:',...F.gen]:[]),...((F.spec||[]).length?['Specific objectives:',...F.spec]:[])].flatMap(t=>t.split('\n')),G=[],P2=[];let md=null;o.forEach(t=>{const m=/^\W*(general|specific)\s+objectives?(?:\(s\))?\s*:?\s*(.*)$/i.exec(bare(t));if(m){md=m[1][0].toLowerCase();if(m[2])(md==='g'?G:P2).push(m[2]);return}if(/:$/.test(t)&&t.length<140){W.lead=t;return}if(md==='g')G.push(t);else if(md==='s')P2.push(t);else if(!G.length)G.push(t);else P2.push(t)});
  W.gen=G.map(strip).filter(Boolean).join(' ');W.obj=P2.map(strip).filter(Boolean);
- const j=(k,s='\n\n')=>(F[k]||[]).join(s).trim();W.t={name:j('name',' '),pos:j('pos',' '),school:j('school',' '),sid:j('sid',' '),coach:j('coach',' '),coachPos:j('coachPos',' '),asds:j('asds',' '),sds:j('sds',' '),title:j('title',' ').replace(/^["\u201c]|["\u201d]$/g,''),type:j('type',' '),rat:(F.rat||[]).map(t=>t.replace(LEADS,'$1: ')).join('\n\n'),desc:j('desc'),plat:j('plat',' '),time:j('time',' '),amt:j('amt',' '),src:j('src',' '),prog:j('prog',' ')};
+ const j=(k,s='\n\n')=>(F[k]||[]).join(s).trim();W.t={name:j('name',' '),pos:j('pos',' '),school:j('school',' '),sid:j('sid',' '),coach:j('coach',' '),coachPos:j('coachPos',' '),asds:j('asds',' '),sds:j('sds',' '),title:j('title',' ').replace(/^["\u201c]|["\u201d]$/g,''),type:j('type',' '),rat:(F.rat||[]).map(t=>t.replace(LEADS,'$1: ')).join('\n\n'),desc:(F.desc||[]).map(t=>t.replace(LEADS,'$1: ')).join('\n\n').trim(),plat:j('plat',' '),time:j('time',' '),amt:j('amt',' '),src:j('src',' '),prog:j('prog',' ')};
  const rd=[...(F.rd||[]),...(F.region||[]),...(F.division||[])].flatMap(t=>t.split(/\s*[\/|;]\s*|,\s*(?=(?:schools )?division)|\s+(?=Schools? Division (?:Office )?of\s)/i));W.t.division=F.division?j('division',' '):rd.find(t=>/division|sdo/i.test(t))||'';W.t.region=F.region?j('region',' '):rd.find(t=>t!==W.t.division&&/region|ncr|car\b|caraga|mimaropa|barmm/i.test(t))||rd.find(t=>t!==W.t.division)||'';
  const p1=/phase\s*1\b(.*)$/i.exec(W.t.prog);const pd=findDates(F.p1?j('p1',' '):p1?p1[1]:W.t.prog);W.t.p1=pd.length?pd[pd.length-1].e:'';
  W.range=findRange(W.t.time);const yr=W.range?+W.range.e.slice(0,4):0;W.ms=[0,1,2,3].map(i=>{const m=W.ap[i];if(!m)return{};const t=m.tim.join(' '),r=findRange(t,yr),c=m.coa.join(' '),d=findDates(c,yr);return{s:r?r.s:'',e:r?r.e:'',c:d.length?d[0].s:'',ct:findTime(c)}});
@@ -1248,6 +1353,7 @@ function auditWap(W){const R=[],T=W.t,ok=(s,p,m)=>R.push([s,p,'ok',m||'']),fix=(
  if(W.doc.noText&&W.doc.noText.length)R.unshift([L,'Pages that are pictures','fix',`The app could not read page${W.doc.noText.length>1?'s':''} ${list(W.doc.noText)}. Check ${W.doc.noText.length>1?'them':'it'} yourself, because some parts listed as missing may be there.`]);if(W.doc.hidden)sug(L,'Scanned file','The text came from a scan, so some words may be wrong. Compare names, numbers and dates with the paper copy.');if(W.doc.tracked)fix(L,'Tracked changes','Accept or reject the tracked changes in Word before you print.');if(W.doc.comments)fix(L,'Comments','Settle and delete the comments in Word before you print.');
  if(/\(\s*(19|20)\d\d\s*\)|et al/i.test(T.rat)&&!W.refs.length)sug(L,'References','You cited literature, but there is no list of references. The template does not ask for one, but reviewers may.');
  if(W.found<5)R.unshift([L,'Format','fix','The app could not find several parts of the official template. The file may use another layout, so compare it with Enclosure 8 yourself, or choose “Modify” and move the text by hand.']);
+ {const hd=(/^[\s\S]*?identified for development/i.exec(T.rat)||[T.rat])[0],nd=[...new Set([...hd.matchAll(/\bdomain\s*(?:no\.?\s*)?([1-5])\b/gi)].map(m=>+m[1]))],body=[T.rat.slice(hd.length),T.desc,W.gen,...W.obj,...W.ap.map(m=>m?m.act.join(' '):'')].join(' '),un=nd.filter(d=>!new RegExp(`\\b(domain\\s*(no\\.?\\s*)?${d}\\b|strands?\\s*${d}\\.\\d)`,'i').test(body));if(nd.length>1&&un.length)sug('II. Program/ Project Profile','Domains covered',`The NASH result in the rationale names Domains ${list(nd.sort().map(String))}, but the rest of the WAP does not say how the project develops Domain${un.length>1?'s':''} ${list(un.sort().map(String))}. Ask your coach if one WAP should cover all of them.`)}
  return R.filter(r=>r[2]!=='ok'||!R.some(q=>q[2]==='fix'&&q[0]===r[0]&&q[1]===r[1]))}
 function checkModel(W,R){const n=k=>R.filter(r=>r[2]===k).length,row=(r,w)=>[cellT(r[1]),cellT(r[3]||'In place')],secs=[...new Set(R.map(r=>r[0]))],B=[{k:'ttl',t:'WAP CHECKLIST',s:W.doc.name},{k:'table',w:[2700,6326],rows:[[lab('Title:'),cellT(W.t.title||'')],[lab('Proponent:'),cellT(W.t.name||'')],[lab('School:'),cellT(W.t.school||'')],[lab('Date checked:'),cellT(fd(iso(new Date())))],[lab('Result:'),cellT(`${n('fix')} to fix, ${n('sug')} suggestion${n('sug')===1?'':'s'}, ${n('ok')} in place`)]]}];
  [['fix','TO FIX'],['sug','SUGGESTIONS']].forEach(([k,t])=>{const a=R.filter(r=>r[2]===k);if(a.length)B.push({k:'h',t},{k:'table',w:[2400,2300,3526,800],head:['Section','Part','What to Do','Done'],rows:a.map(r=>[cellT(r[0]),{p:[para(r[1],{b:1})]},cellT(r[3]),cellT('\u2610')])})});
@@ -1265,6 +1371,8 @@ function fillState(s,W){const T=W.t,left=W.left.slice(),miss=[],note=[];Object.a
  if(p.own){const d=/\bon Domain\s*([1-5])/i.exec(T.rat)||/domain\s*(?:no\.?\s*)?([1-5])/i.exec(T.rat+' '+T.desc);if(d)s.prj.own.d=d[1];const st=/strands?\s*([1-5]\.\d)/i.exec(T.rat);if(st&&DOMAINS[st[1][0]].s[st[1]]){s.prj.own.d=st[1][0];s.prj.own.st=st[1]}}
  else{const ot=[W.gen,...W.obj].join('\n');p.o.forEach(q=>{const ks=[...q.matchAll(/\{([bt])(\d)\}/g)];if(!ks.length)return;const re=new RegExp(q.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{school\}/g,'.+?').replace(/\{[bt]\d\}/g,'(\\S+(?: minutes?)?)'),'i'),m=re.exec(ot);if(m)ks.forEach((k,i)=>{const n=parseFloat(m[i+1].replace(/,/g,''));if(!isNaN(n))(s.prj.m[k[2]-1]=s.prj.m[k[2]-1]||{})[k[1]]=String(n)})});
   const ps=(T.rat.split(/\n+/).find(t=>/^Present situation: /.test(t))||'').replace(/^Present situation: /,'').replace(/^.*? has [\d,]+ (teachers?|learners?)[^.]*\. /,'');if(ps.includes(p.prob)){s.prj.prob=p.prob;s.prj.ctx=ps.split(p.prob)[1].replace(/^ ?At present, .*? is [\d.,]+(?:%| minutes?)?(?:,? and .*? is [\d.,]+(?:%| minutes?)?)?\. ?/,'').trim()}else{const m=/^(.*?) At present, .*? is [\d.,]+(?:%| minutes?)?(?:,? and .*? is [\d.,]+(?:%| minutes?)?)?\. ?(.*)$/.exec(ps);if(m){s.prj.prob=m[1];s.prj.ctx=m[2]}}}
+ // one project for several domains? then keep them on, so the app's own text is recognized
+ s.prj.all=1;{const c=covOf(s),k=c.filter(x=>all.includes(nm(plan(x.act)))).length;if(!c.length||k<c.length*.6)s.prj.all=0}
  // dates
  if(W.range){s.dt.start=W.range.s;s.dt.end=W.range.e}else{s.dt.start='';s.dt.end='';if(T.time)left.push('Timeline: '+T.time)}
  if(!W.ms.some(m=>m.s)&&W.range){const q=schedule(s.dt.start,s.dt.end);if(q){s.dt.ms=q;W.ms.forEach((m,i)=>{if(m.c){q[i].c=m.c;q[i].ct=m.ct}});note.push('Your file had no exact milestone dates, so the app suggested them. Change them in Encode.')}else s.dt.ms=W.ms.map(m=>({...m}))}else s.dt.ms=W.ms.map(m=>({s:m.s||'',e:m.e||'',c:m.c||'',ct:m.ct||''}));
@@ -1498,10 +1606,12 @@ const mk=s=>esc(s).replace(/\u27e6([^\u27e7]*)\u27e7/g,'<mark>[$1]</mark>');
 // Pre-filled for the Schools Division of Aklan. Users from other divisions change or clear these.
 const AK={'you.region':'Region VI (Western Visayas)','you.division':'Schools Division of Aklan','ppl.asds':'LUZ U. BANSON, EdD, CESO VI','ppl.sds':'FELICIANO C. BUENAFE JR., CESO V'};
 const blank=()=>({v:1,you:{name:'',pos:'',school:'',sid:'',region:AK['you.region'],division:AK['you.division'],addr:'',cat:'PDI',batch:'2',p1:'',doms:[]},ppl:{coach:'',coachPos:'',asds:AK['ppl.asds'],asdsT:'Assistant Schools Division Superintendent',sds:AK['ppl.sds'],sdsT:'Schools Division Superintendent',focal:'',sec:''},
- prj:{dom:0,id:'',title:'',type:'Special Project',typeO:'',plat:'f2f',ctx:'',prob:'',teachers:'',learners:'',m:[{},{}],own:{d:'',st:'',gap:'',sol:'',gen:'',who:'',ml:'',mu:'%',md:'up'}},
+ prj:{all:1,dom:0,id:'',title:'',type:'Special Project',typeO:'',plat:'f2f',ctx:'',prob:'',teachers:'',learners:'',m:[{},{}],own:{d:'',st:'',gap:'',sol:'',gen:'',who:'',ml:'',mu:'%',md:'up'}},
  dt:{start:'2027-02-01',end:'2027-07-30',ms:schedule('2027-02-01','2027-07-30')},bud:{need:'no',src:'',items:[]},ed:{},p2:{},forms:{act:'',off:{}},logos:{seal:true},
  rep:{acts:{},q:{},mov:{},ms:[{},{},{},{}],m:[{},{}],other:'',chal:[],refl:['','','','',''],photos:[],date:''}});
 const merge=(a,b)=>{for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))merge(a[k],b[k]);else a[k]=b[k]}return a};
+// Drafts saved before the choice existed keep the domain of their project only.
+const fromDraft=d=>{if(d.prj&&d.prj.all===undefined&&!d.sample)d.prj.all=0;return merge(blank(),d)};
 const KEY='wap-one-encode-v1';let S=blank();
 const get=k=>k.split('.').reduce((o,x)=>o?.[x],S);
 const set=(k,val)=>{const a=k.split('.'),l=a.pop();let o=S;a.forEach(x=>o=o[x]??(o[x]={}));o[l]=val};
@@ -1535,7 +1645,17 @@ const isAK=k=>get(k)===AK[k];
 function akMsg(){const left=[['ppl.sds','SDS'],['ppl.asds','ASDS']].filter(([k])=>isAK(k)).map(x=>x[1]);if(!left.length)return'';const n=left.join(' and ');
  return isAK('you.division')?`The ${n} ${left.length>1?'names are':'name is'} pre-filled for the Schools Division of Aklan. Check that ${left.length>1?'they are':'it is'} still correct.`:`Your division is not Aklan, but the ${n} ${left.length>1?'names are':'name is'} still from Aklan. Change ${left.length>1?'them':'it'} before you print.`}
 function drawAK(){const any=Object.keys(AK).some(isAK),m=akMsg(),bad=!!m&&!isAK('you.division');$('#akY').hidden=!any||bad;$$('.akM').forEach(e=>{e.textContent=m;e.hidden=!m;e.classList.toggle('warn',bad);e.classList.toggle('small',!bad)})}
-function status(){drawAK();drawDW();$('#sample').textContent=S.sample?'Clear the sample':'Try a sample';const n=need();[['you',11],['ppl',4],['prj',7],['dt',1],['bud',1]].forEach(([p])=>{const k=n.filter(x=>x[0]===p).length,e=$(`#p-${p}>summary em`);e.textContent=k?`${k} to fill in`:'Done';e.className=k?'':'y'});mini()}
+// Which domains does the WAP cover? Shown in Encode and in Check.
+function drawCov(){const p=proj(S),o=otherDoms(S),m=domOf(S);$$('.cov').forEach(e=>{const chk=e.dataset.c,gap=S.prj.all?covMissing(S):[];e.hidden=!p||!m||!o.length||!!chk&&!!S.prj.all&&!gap.length;if(e.hidden){e.innerHTML='';e._h='';return}
+ const c=covOf(S),D=a=>list(a.map(String)),h=`<h3>${chk&&!S.prj.all?`This WAP works on Domain ${m} only`:'Domains that this WAP will develop'}</h3>`
+ +(chk&&!S.prj.all?`<p>You also ticked Domain${o.length>1?'s':''} ${D(o)}.</p>`:'')
+ +`<div class="seg"><button data-all="1" aria-pressed="${!!S.prj.all}">All: Domains ${D([m,...o].sort())}</button><button data-all="0" aria-pressed="${!S.prj.all}">Domain ${m} only</button></div>`
+ +(c.length&&!chk?`<p>Your project stays the same. The app adds one skill, one objective and one activity for each of the other domains:</p><ul>${c.map(x=>`<li><b>Domain ${x.d}, ${x.n}.</b> ${esc(plan(x.act))}. <span class="small">Milestone ${x.ms+1}. MOV: ${esc(lowM(x.mov))}.</span></li>`).join('')}</ul>`:'')
+ +((S.you.doms||[]).includes(m)?'':`<p>Domain ${m}, the domain of your project, is not ticked in your NASH result. Check if this is correct.</p>`)
+ +(gap.length?`<p class="warn">You wrote or edited these parts, so the app did not change them: ${esc(list(gap.map(k=>COVK.find(x=>x[0]===k)[1])))}.</p><p><button data-covadd="1">Add the other domains to these parts</button></p>`:'')
+ +(chk?'':'<p class="small">Not sure? Ask your coach which domains your SDO wants in the WAP.</p>');
+ if(e._h!==h){const f=document.activeElement?.closest?.('.cov')===e?document.activeElement.dataset.all:null;e.innerHTML=e._h=h;if(f)$(`[data-all="${f}"]`,e)?.focus()}})}
+function status(){drawAK();drawDW();drawCov();$('#sample').textContent=S.sample?'Clear the sample':'Try a sample';const n=need();[['you',11],['ppl',4],['prj',7],['dt',1],['bud',1]].forEach(([p])=>{const k=n.filter(x=>x[0]===p).length,e=$(`#p-${p}>summary em`);e.textContent=k?`${k} to fill in`:'Done';e.className=k?'':'y'});mini()}
 function mini(){const y=S.you,q=S.ppl,m=(x,t)=>mk(v(x,t));$('#mini').innerHTML=`<b style="font-size:1.35em">Workplace Application Plan</b><div><b style="margin-bottom:.5em">I. PROPONENT’S PROFILE</b><table><tr><td class="l">Proponent’s Name:</td><td>${m(y.name,'your name')}</td><td class="l">Position:</td><td>${m(y.pos,'position')}</td></tr><tr><td class="l">School:</td><td>${m(y.school,'school')}</td><td class="l">School ID:</td><td>${m(y.sid,'School ID')}</td></tr><tr><td class="l">Coach:</td><td>${m(q.coach,'coach')}</td><td class="l">SDS:</td><td>${m(q.sds,'SDS')}</td></tr></table></div><div><b style="margin-bottom:.5em">II. PROGRAM/ PROJECT PROFILE</b><table><tr><td class="l">Title</td><td colspan="3"><b>${mk(proj(S)?txt('title',S):miss('choose a project'))}</b></td></tr><tr><td class="l">Objective</td><td colspan="3">${proj(S)?mk(txt('gen',S)):'<mark>[written for you]</mark>'}</td></tr><tr><td class="l">Timeline</td><td colspan="3">${mk(fr(S.dt.start,S.dt.end))}</td></tr></table></div><div><b style="margin-bottom:.5em">IV. ACTION PLAN</b><table><tr>${MS.map((n,i)=>`<td class="l" style="width:25%">Milestone ${i+1}</td>`).join('')}</tr><tr>${MS.map((n,i)=>`<td>${mk(fr(S.dt.ms[i]?.s,S.dt.ms[i]?.e))}</td>`).join('')}</tr></table></div>`}
 
 // ---------- encode ----------
@@ -1632,20 +1752,22 @@ document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(k){set(k
   if(k.startsWith('prj.m.'))chkM();if(k.startsWith('bud.items'))budT();if(k.startsWith('rep.m.'))resM();if(k.startsWith('p2.3.'))chkG()}
  else if(t.dataset.ed){const a=t.dataset.ed;if(t.value===auto(a,S))delete S.ed[a];else S.ed[a]=t.value;const u=$(`[data-un="${a}"]`);if(u)u.parentElement.hidden=S.ed[a]===undefined}
  else if(t.dataset.pf){(S.p2[t.dataset.pf]??={}).pid=t.value;drawP2();$('#pf'+t.dataset.pf).focus()}else if(t.dataset.mf){S.forms.off[t.dataset.mf]=!t.checked;$('.dlS',t.closest('.fc')).textContent=''}
- else if(t.dataset.dm){const d=+t.dataset.dm;S.you.doms=t.checked?[...new Set([...S.you.doms,d])].sort():S.you.doms.filter(x=>x!==d)}
+ else if(t.dataset.dm){const d=+t.dataset.dm;S.you.doms=t.checked?[...new Set([...S.you.doms,d])].sort():S.you.doms.filter(x=>x!==d);if(Object.keys(S.ed).length&&!t.checked){const k=covOf(S).map(c=>c.d);if(k.length||S.prj.all){const m=covMissing(S);covStrip(S);if(covOf(S).length&&!m.length)covAdd(S)}}}
  else if(t.dataset.mv)S.rep.mov[t.dataset.mv]=t.value;else if(t.dataset.ql)S.rep.q[t.dataset.ql]=t.value;else if(t.dataset.rf)S.rep.refl[+t.dataset.rf]=t.value;else return;
  save();status();if(!$('#s-report').hidden)repS()});
 document.addEventListener('change',async e=>{const t=e.target;try{
  if(t.dataset.lg&&t.files[0]){S.logos[t.dataset.lg]=await pic(t.files[0],700,true);drawLogo();save()}
  else if(t.id==='mwI'){const f=t.files[0];if(f)await openWap(f);t.value=''}
  else if(t.id==='phA'){const room=12-S.rep.photos.length;for(const f of[...t.files].slice(0,room))S.rep.photos.push({...await pic(f,1100,false),cap:''});t.value='';drawPh();save()}
- else if(t.classList.contains('openD')&&t.files[0]){const d=JSON.parse(await t.files[0].text());if(!d||d.v!==1||!d.you||!d.prj)throw new Error('This is not a WAP One-Encode draft file.');S=merge(blank(),d);t.value='';all();save();$('#msg0').textContent='Draft opened.'}
+ else if(t.classList.contains('openD')&&t.files[0]){const d=JSON.parse(await t.files[0].text());if(!d||d.v!==1||!d.you||!d.prj)throw new Error('This is not a WAP One-Encode draft file.');S=fromDraft(d);t.value='';all();save();$('#msg0').textContent='Draft opened.'}
  }catch(x){$('#msg0').textContent=$('#msg1').textContent=x instanceof SyntaxError?'This is not a WAP One-Encode draft file.':x.message}});
 let wipeOK=0;
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.go)return go(d.go);
  if(d.part?.startsWith('ed:')){go('check');const t=$('#ed-'+d.part.slice(3));if(t){t.closest('details').open=true;t.scrollIntoView({block:'center'});t.focus()}return}
  if(d.part){go('encode');const p=$('#p-'+d.part);p.open=true;return p.scrollIntoView()}
+ if(d.all!==undefined&&b.closest('.cov')){S.prj.all=+d.all;if(!S.prj.all)covStrip(S);if(!$('#s-check').hidden)go('check');save();return status()}
+ if(d.covadd){covAdd(S);if(!$('#s-check').hidden)go('check');save();return status()}
  if(d.dom){S.prj.dom=+d.dom===9?0:+d.dom;if(d.dom==='9'){S.prj.dom=9;pickP('own')}else{if(proj(S)?.d!==S.prj.dom)S.prj.id='';drawPrj()}save();return status()}
  if(d.prj){pickP(d.prj);save();return status()}
  if(d.pre){[S.dt.start,S.dt.end]=d.pre.split(',');S.dt.ms=schedule(S.dt.start,S.dt.end);drawDt();save();return status()}
@@ -1677,7 +1799,7 @@ function sampleData(){return{sample:true,you:{name:'JUANA R. DELA CRUZ',pos:'Tea
  rep:{date:'2027-08-06',m:[{a:'24'},{a:'63'}],acts:{'0-0':'c','0-1':'c','0-2':'c','1-0':'c','1-1':'p','1-2':'c','2-0':'c','2-1':'c','2-2':'c','2-3':'c','3-0':'c','3-1':'c','3-2':'c'},ms:[{f:'2027-02-01',t:'2027-02-26',c:'2027-02-26',n:'Six teachers joined the review of reading results for Grades 1 to 6.'},{f:'2027-03-01',t:'2027-04-15',c:'2027-04-15',n:'Eight tutors were organized, five of them teachers and three of them parents.'},{f:'2027-04-19',t:'2027-07-16',c:'2027-06-25',n:'Sessions were held for 48 learners before the school break and continued when classes opened.'},{f:'2027-07-19',t:'2027-07-30',c:'2027-07-30',n:'Results were shared with parents during a short school program.'}],
  chal:[{c:'Absences of target learners',a:'Contacted parents at once, used a buddy system, and gave make-up sessions'}],refl:['Teachers willingly shared their ideas and helped prepare the materials. The Grade 3 teachers even shared their own story cards.','I had to adjust the schedule several times, and I learned to plan with extra time.','Learners received help earlier because concerns were noticed sooner. Three learners who used to stay silent now volunteer to read aloud.','I realized that I need to decide based on data, not only on experience.','I will gather the baseline earlier so that results are easier to compare.']}}}
 function all(){drawDoms();drawPrj();drawDt();drawBud();drawLogo();fields();status()}
-function start(d){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}s=d?.v===1?d:s;if(s?.v===1)S=merge(blank(),s);
+function start(d){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}s=d?.v===1?d:s;if(s?.v===1)S=fromDraft(s);
  $('#meP').src=ME;$('#qrP').src=QR;$('#inapp').hidden=!/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent);
  $('#lawL').innerHTML=Object.values(LAWS).map(l=>`<li>${l[0]}, ${l[1]}${l[3]?'':' <b>(confirm)</b>'}</li>`).join('');all();const h=location.hash.slice(1);go(ALL.includes(h)?h:'encode',false)}
 if(window.claude?.hot?.ready)claude.hot.ready(start);else start(window.claude?.hot?.data);
